@@ -1,0 +1,3 @@
+Flask>=3.0,<4.0
+# Optional, only needed when enabling real SMS notifications:
+# twilio>=9.0,<10.0

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="gov-home-hero">
+  <div class="wrap gov-home-grid">
+    <div class="gov-home-copy">
+      <span class="gov-kicker"><span class="gov-kicker-dot"></span> VADLAPUDI GRAMA / WARD SACHIVALAYAM</span>
+      <h1>Smart Complaint<br><span>Management System</span></h1>
+      <p class="gov-lead">A simple and transparent way for citizens to submit local civic concerns and follow their progress.</p>
+      <div class="gov-home-actions">
+        {% if session.get('role') == 'user' %}
+          <a class="btn btn-primary" href="{{ url_for('user_dashboard') }}">Go to My Dashboard <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="{{ url_for('new_complaint') }}">Register Complaint</a>
+        {% elif session.get('role') == 'admin' %}
+          <a class="btn btn-primary" href="{{ url_for('admin_dashboard') }}">Open Admin Dashboard <span aria-hidden="true">→</span></a>
+        {% else %}
+          <a class="btn btn-primary" href="{{ url_for('login') }}">User Login <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="{{ url_for('register') }}">Create Account</a>
+        {% endif %}
+      </div>
+      <div class="gov-trust-row"><span>✓ Account-based access</span><span>✓ Trackable complaints</span><span>✓ Status history</span></div>
+    </div>
+    <aside class="gov-info-card" aria-label="How the complaint system works">
+      <div class="gov-info-heading"><span class="gov-info-symbol" aria-hidden="true">✓</span><div><small>CITIZEN SERVICE PROCESS</small><h2>From report to resolution</h2></div></div>
+      <p>Sign in to your account before registering a complaint. Use your tracking ID to check progress.</p>
+      <div class="gov-process-step"><span>01</span><div><strong>Login or create an account</strong><small>Secure access to your citizen dashboard.</small></div></div>
+      <div class="gov-process-step"><span>02</span><div><strong>Register your complaint</strong><small>Share the category, details and location.</small></div></div>
+      <div class="gov-process-step"><span>03</span><div><strong>Track status updates</strong><small>Follow the complaint using its tracking ID.</small></div></div>
+      <div class="gov-card-foot"><span class="gov-status-dot"></span> Local Sachivalayam project demonstration</div>
+    </aside>
+  </div>
+</section>
+<section class="section section-soft gov-services-section"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">CITIZEN SERVICES</span><h2>Clear steps. Better follow-up.</h2></div><p>Use the portal to report common civic issues and follow the latest status.</p></div><div class="steps-grid"><article class="step-card"><span class="step-num">01</span><div class="step-icon">♙</div><h3>Sign in</h3><p>Create a citizen account or sign in to access complaint registration.</p></article><article class="step-card"><span class="step-num">02</span><div class="step-icon">▤</div><h3>Submit a complaint</h3><p>Describe the issue and provide the affected area for follow-up.</p></article><article class="step-card"><span class="step-num">03</span><div class="step-icon">✓</div><h3>Check progress</h3><p>View status updates and keep your unique tracking ID safe.</p></article></div></div></section>
+<section class="section"><div class="wrap gov-track-layout"><div><span class="eyebrow">COMPLAINT TRACKING</span><h2>Already have a tracking ID?</h2><p class="muted">Enter the ID provided after submitting your complaint to check its current status and history.</p></div><div class="track-panel"><form action="{{ url_for('track') }}" method="get" class="inline-track"><label class="sr-only" for="home-tracking">Tracking ID</label><input id="home-tracking" name="tracking_id" placeholder="e.g. APSC-12AB34" required><button class="btn btn-primary" type="submit">Track Status</button></form><small class="form-hint">Tracking status can be checked using your complaint ID.</small></div></div></section>
+{% endblock %}

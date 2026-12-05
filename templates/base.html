@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d46">
+  <meta name="description" content="Smart Complaint Management System for a local Sachivalayam project demo.">
+  <title>{% block title %}Smart Complaint Management System{% endblock %} | AP Sachivalayam</title>
+  <link rel="icon" href="{{ url_for('static', filename='ap-sachivalayam-logo.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <div class="top-strip"><div class="wrap strip-inner"><span>ANDHRA PRADESH · PUBLIC SERVICE PROJECT</span><span class="strip-right">Citizen-first • Transparent • Trackable</span></div></div>
+  <section class="location-banner" aria-label="Sachivalayam location">
+    <div class="location-banner-inner">
+      <h1>Vadlapudi Sachivalayam</h1>
+      <p>Ward No: 53 <span aria-hidden="true">|</span> Vadlapudi <span aria-hidden="true">|</span> Gajuwaka <span aria-hidden="true">|</span> Visakhapatnam <span aria-hidden="true">|</span> Andhra Pradesh - 530046</p>
+    </div>
+  </section>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='ap-sachivalayam-logo.png') }}" alt="AP Sachivalayam project mark" class="brand-mark">
+        <span class="brand-copy"><strong>Smart Complaint Management System</strong><small>Grama / Ward Sachivalayam</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" data-nav-toggle>☰</button>
+      <nav class="main-nav" data-nav>
+        <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+        {% if session.get('role') == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+        {% elif session.get('role') == 'user' %}
+          <a href="{{ url_for('user_dashboard') }}">My Dashboard</a>
+          <a href="{{ url_for('new_complaint') }}">Register Complaint</a>
+          <a href="{{ url_for('track') }}">Track Status</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">User Login</a>
+          <a href="{{ url_for('register') }}">Create Account</a>
+          <a href="{{ url_for('track') }}">Track Status</a>
+          <a href="{{ url_for('admin_login') }}">Admin Login</a>
+        {% endif %}
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+        {% if session.get('user_id') %}
+          <form action="{{ url_for('logout') }}" method="post" class="nav-logout"><button type="submit" class="btn btn-small btn-outline-light">Logout</button></form>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap flash-wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="alert alert-{{ category }}" role="status"><span>{{ message }}</span><button type="button" class="alert-close" aria-label="Dismiss message" data-dismiss>×</button></div>{% endfor %}{% endif %}
+      {% endwith %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><div class="footer-brand"><img src="{{ url_for('static', filename='ap-sachivalayam-logo.png') }}" alt="" width="36" height="36"><div><strong>Smart Complaint Management System</strong><small>Academic / CSP project demonstration</small></div></div><p>Built to support faster, clearer complaint follow-up at the local service level.</p><small>© {{ current_year }} Smart Complaint Management System. Not an official government portal.</small></div></footer>
+</body>
+</html>
